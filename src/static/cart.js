@@ -87,14 +87,24 @@
         fetchJSON("/api/cart-get-coupon").then((result) => {
             const msgDiv = document.getElementById("coupon-message");
             if (result) {
+                let couponCode = "";
+                let description = "";
+                let active = true;
+                if (typeof result == 'string') { couponCode = result; }
+                else {
+                    couponCode = result['code'];
+                    if ('description' in result && result['description']) { description = "(" + result['description'] + ")"; }
+                    if ('active' in result) { active = result['active']; }
+                }
+
                 const removeBtn = document.importNode(removeCouponTemplate, true);
-                msgDiv.textContent = `Coupon code ${result} applied. `; 
+                msgDiv.textContent = `Coupon code ${couponCode} applied. ${description} ${active ? "" : "Promotion not met."}`; 
                 msgDiv.appendChild(removeBtn);
 
                 document.getElementById("apply-coupon-div").classList.add("d-none");
 
                 document.querySelector(".omg-remove-coupon").addEventListener("click", () => {
-                    fetchJSON("/api/cart-remove-coupon", { "code" : result}).then(loadCart);
+                    fetchJSON("/api/cart-remove-coupon", { "code" : couponCode }).then(loadCart);
                 });
             } else {
                 document.getElementById("apply-coupon-div").classList.remove("d-none");

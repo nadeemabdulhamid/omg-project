@@ -348,9 +348,13 @@ A `true` or `false` string, indicating success of the operation.
 
 ### Response format
 
-A back-end handler method should return a string that is the currently applied coupon code, possibly the empty string:
+A back-end handler method should return 
+    - an empty string `""` if no coupon is applied, 
+    - a string that is the currently applied coupon code `"<code>"`, or        
+    - a JSON object with the following fields
 
-    "<code>"
+        { "code" : <string>, "description" : <string>, "active" : <boolean> }
+    
 
 ### Handler
 
